@@ -6,7 +6,7 @@ import { Beaker } from './components/Beaker';
 import { ResultPanel } from './components/ResultPanel';
 import { SafetyModal } from './components/SafetyModal';
 import { simulateReaction } from './services/geminiService';
-import { FlaskConical, FileText, Download, Printer, Share2, Globe, PlusCircle, MessageCircle, ArrowLeft, Atom, Phone } from 'lucide-react';
+import { FlaskConical, FileText, Download, Printer, Share2, Globe, PlusCircle, MessageCircle, ArrowLeft, Atom } from 'lucide-react';
 
 const App: React.FC = () => {
   // State for Landing Page
