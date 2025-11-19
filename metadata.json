@@ -1,0 +1,5 @@
+{
+  "name": "مختبرك الإلكتروني 1.1",
+  "description": "A React-based immersive virtual chemistry laboratory that simulates chemical reactions using the Gemini API. Features safety protocols, real-time visualization descriptions, and a vast inventory of elements.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,183 @@
+import { Chemical, PhysicalState } from './types';
+import { FlaskConical, Droplets, Wind, Snowflake, Flame, Skull } from 'lucide-react';
+
+export const INITIAL_INVENTORY: Chemical[] = [
+  // --- Strong Mineral Acids ---
+  { id: 'hcl', name: 'Hydrochloric Acid', formula: 'HCl', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-yellow-100/40', description: 'Strong mineral acid.' },
+  { id: 'h2so4', name: 'Sulfuric Acid', formula: 'H₂SO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-yellow-600/30', description: 'Oily, highly corrosive acid.' },
+  { id: 'hno3', name: 'Nitric Acid', formula: 'HNO₃', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-orange-200/30', description: 'Strong oxidizing acid.' },
+  { id: 'hclo4', name: 'Perchloric Acid', formula: 'HClO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-slate-200/30', description: 'Powerfully oxidizing acid.' },
+  { id: 'hbr', name: 'Hydrobromic Acid', formula: 'HBr', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-red-100/30', description: 'Strong acid, forms bromides.' },
+  { id: 'hi', name: 'Hydroiodic Acid', formula: 'HI', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-purple-100/30', description: 'Strongest hydrohalic acid.' },
+  
+  // --- Weak/Organic Acids ---
+  { id: 'ch3cooh', name: 'Acetic Acid', formula: 'CH₃COOH', state: PhysicalState.LIQUID, isToxic: false, isFlammable: true, color: 'bg-white/20', description: 'Main component of vinegar.' },
+  { id: 'c6h8o7', name: 'Citric Acid', formula: 'C₆H₈O₇', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Found in citrus fruits.' },
+  { id: 'h3po4', name: 'Phosphoric Acid', formula: 'H₃PO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-white/10', description: 'Used in soft drinks and rust removal.' },
+  { id: 'hf', name: 'Hydrofluoric Acid', formula: 'HF', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-green-100/20', description: 'Weak but highly dangerous contact poison.' },
+  { id: 'hcooh', name: 'Formic Acid', formula: 'HCOOH', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-slate-100/30', description: 'Found in ant venom.' },
+  { id: 'h2co3', name: 'Carbonic Acid', formula: 'H₂CO₃', state: PhysicalState.LIQUID, isToxic: false, isFlammable: false, color: 'bg-blue-50/10', description: 'Solutions of carbon dioxide in water.' },
+  { id: 'h3bo3', name: 'Boric Acid', formula: 'H₃BO₃', state: PhysicalState.POWDER, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Weak acid used as antiseptic.' },
+  { id: 'h2c2o4', name: 'Oxalic Acid', formula: 'H₂C₂O₄', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Found in rhubarb leaves, excellent cleaner.' },
+  { id: 'c3h6o3', name: 'Lactic Acid', formula: 'C₃H₆O₃', state: PhysicalState.LIQUID, isToxic: false, isFlammable: false, color: 'bg-yellow-50/20', description: 'Found in milk and muscle tissue.' },
+  { id: 'c7h6o2', name: 'Benzoic Acid', formula: 'C₇H₆O₂', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Food preservative.' },
+  { id: 'c4h6o6', name: 'Tartaric Acid', formula: 'C₄H₆O₆', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Found in grapes and bananas.' },
+  { id: 'hcn', name: 'Hydrocyanic Acid', formula: 'HCN', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-blue-100/10', description: 'Extremely toxic prussic acid.' },
+  
+  // --- Bases (to react with acids) ---
+  { id: 'naoh', name: 'Sodium Hydroxide', formula: 'NaOH', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white/80', description: 'Caustic soda pellets.' },
+  { id: 'koh', name: 'Potassium Hydroxide', formula: 'KOH', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white/70', description: 'Caustic potash.' },
+  { id: 'nh3', name: 'Ammonia', formula: 'NH₃', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-purple-200/20', description: 'Pungent weak base.' },
+  { id: 'caoh2', name: 'Calcium Hydroxide', formula: 'Ca(OH)₂', state: PhysicalState.POWDER, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Slaked lime.' },
+  { id: 'nahco3', name: 'Sodium Bicarbonate', formula: 'NaHCO₃', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Baking soda.' },
+
+  // --- Metals (to react with acids) ---
+  { id: 'na', name: 'Sodium', formula: 'Na', state: PhysicalState.SOLID, isToxic: false, isFlammable: true, color: 'bg-slate-300', description: 'Highly reactive soft metal.' },
+  { id: 'k', name: 'Potassium', formula: 'K', state: PhysicalState.SOLID, isToxic: false, isFlammable: true, color: 'bg-slate-400', description: 'Highly reactive metal.' },
+  { id: 'mg', name: 'Magnesium', formula: 'Mg', state: PhysicalState.SOLID, isToxic: false, isFlammable: true, color: 'bg-slate-200', description: 'Light flammable metal strip.' },
+  { id: 'zn', name: 'Zinc', formula: 'Zn', state: PhysicalState.SOLID, isToxic: false, isFlammable: false, color: 'bg-slate-500', description: 'Transition metal.' },
+  { id: 'fe', name: 'Iron', formula: 'Fe', state: PhysicalState.SOLID, isToxic: false, isFlammable: false, color: 'bg-slate-700', description: 'Iron filings.' },
+  { id: 'cu', name: 'Copper', formula: 'Cu', state: PhysicalState.SOLID, isToxic: false, isFlammable: false, color: 'bg-orange-400', description: 'Reddish-orange metal.' },
+  { id: 'al', name: 'Aluminum', formula: 'Al', state: PhysicalState.SOLID, isToxic: false, isFlammable: false, color: 'bg-slate-300', description: 'Silvery lightweight metal.' },
+
+  // --- Others/Oxidizers ---
+  { id: 'h2o', name: 'Water', formula: 'H₂O', state: PhysicalState.LIQUID, isToxic: false, isFlammable: false, color: 'bg-blue-400/30', description: 'Universal solvent.' },
+  { id: 'naclo', name: 'Bleach', formula: 'NaClO', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-yellow-100/20', description: 'Sodium Hypochlorite.' },
+  { id: 'h2o2', name: 'Hydrogen Peroxide', formula: 'H₂O₂', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-blue-50/20', description: 'Strong oxidizer.' },
+  { id: 'kmno4', name: 'Potassium Permanganate', formula: 'KMnO₄', state: PhysicalState.POWDER, isToxic: true, isFlammable: true, color: 'bg-purple-600', description: 'Purple crystalline oxidizer.' },
+  { id: 'c12h22o11', name: 'Sugar', formula: 'C₁₂H₂₂O₁₁', state: PhysicalState.POWDER, isToxic: false, isFlammable: true, color: 'bg-white', description: 'Sucrose.' },
+  { id: 'nacl', name: 'Sodium Chloride', formula: 'NaCl', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Table salt.' }
+];
+
+export const SAFETY_ICONS = {
+  TOXIC: Skull,
+  FLAMMABLE: Flame,
+  LIQUID: Droplets,
+  SOLID: Snowflake,
+  GAS: Wind,
+  Generic: FlaskConical
+};
+
+export const TRANSLATIONS = {
+  ar: {
+    appTitle: "مختبرك الإلكتروني",
+    ideaBy: "إعداد الفكرة من قبل المشرف التربوي إبراهيم دخان",
+    contact: "للتواصل عبر الواتس 967780804012",
+    inventory: "المخزون الكيميائي",
+    simulation: "بدء التفاعل",
+    reset: "إعادة تعيين",
+    newProject: "مشروع جديد",
+    showResult: "نتيجة التفاعل",
+    mixing: "جاري المزج...",
+    analyzing: "تحليل الذكاء الاصطناعي...",
+    chamberEmpty: "اختر مادتين لبدء التفاعل",
+    reactionOutcome: "نتيجة التفاعل",
+    scientificDesc: "الوصف العلمي",
+    visualObs: "المشاهدة البصرية",
+    safetyProtocol: "بروتوكول الأمان",
+    safetyWarningTitle: "تحذير أمان",
+    safetyWarningSubtitle: "تفاعل خطير محتمل",
+    safetyProceedQuestion: "هل أنت متأكد أنك تريد المتابعة ومشاهدة المحاكاة؟",
+    cancel: "إلغاء",
+    proceed: "متابعة",
+    toxic: "سام",
+    flammable: "قابل للاشتعال",
+    exportTxt: "تصدير TXT",
+    exportPdf: "طباعة / PDF",
+    exportExcel: "تصدير Excel",
+    sendWhatsapp: "إرسال واتساب",
+    footerRights: "جميع الحقوق محفوظة للمستشار الإداري والتربوي إبراهيم دخان",
+    footerContact: "للتواصل واتساب: 967780804012",
+    quantity: "الكمية",
+    unit: "الوحدة",
+    grams: "جم",
+    ml: "مل",
+    dangerLevels: {
+      Safe: "آمن",
+      Moderate: "متوسط الخطورة",
+      Dangerous: "خطير",
+      Extreme: "شديد الخطورة"
+    },
+    chemicals: {
+      hcl: { name: "حمض الهيدروكلوريك", desc: "حمض معدني قوي." },
+      h2so4: { name: "حمض الكبريتيك", desc: "حمض زيتي شديد التآكل." },
+      hno3: { name: "حمض النيتريك", desc: "حمض مؤكسد قوي." },
+      hclo4: { name: "حمض البيركلوريك", desc: "حمض مؤكسد قوي جداً." },
+      hbr: { name: "حمض الهيدروبروميك", desc: "حمض قوي." },
+      hi: { name: "حمض الهيدرويوديك", desc: "أقوى الأحماض الهالوجينية." },
+      ch3cooh: { name: "حمض الخليك", desc: "المكون الرئيسي للخل." },
+      c6h8o7: { name: "حمض الستريك", desc: "موجود في الحمضيات." },
+      h3po4: { name: "حمض الفوسفوريك", desc: "يستخدم في المشروبات الغازية." },
+      hf: { name: "حمض الهيدروفلوريك", desc: "حمض ضعيف لكنه سام جداً باللمس." },
+      hcooh: { name: "حمض الفورميك", desc: "موجود في سم النمل." },
+      h2co3: { name: "حمض الكربونيك", desc: "محلول ثاني أكسيد الكربون." },
+      h3bo3: { name: "حمض البوريك", desc: "حمض ضعيف ومطهر." },
+      h2c2o4: { name: "حمض الأكساليك", desc: "منظف قوي وسام." },
+      c3h6o3: { name: "حمض اللاكتيك", desc: "موجود في الحليب." },
+      c7h6o2: { name: "حمض البنزويك", desc: "مادة حافظة." },
+      c4h6o6: { name: "حمض الطرطريك", desc: "موجود في العنب." },
+      hcn: { name: "حمض الهيدروسيانيك", desc: "حمض سام جداً (السيانيد)." },
+      naoh: { name: "هيدروكسيد الصوديوم", desc: "صودا كاوية." },
+      koh: { name: "هيدروكسيد البوتاسيوم", desc: "بوتاس كاوية." },
+      nh3: { name: "أمونيا", desc: "قاعدة ضعيفة نفاذة الرائحة." },
+      caoh2: { name: "هيدروكسيد الكالسيوم", desc: "الجير المطفأ." },
+      nahco3: { name: "بيكربونات الصوديوم", desc: "صودا الخبز." },
+      na: { name: "صوديوم", desc: "فلز نشط جداً." },
+      k: { name: "بوتاسيوم", desc: "فلز نشط جداً." },
+      mg: { name: "ماغنسيوم", desc: "شريط فلزي قابل للاشتعال." },
+      zn: { name: "زنك", desc: "فلز انتقالي." },
+      fe: { name: "حديد", desc: "برادة حديد." },
+      cu: { name: "نحاس", desc: "فلز أحمر برتقالي." },
+      al: { name: "ألومنيوم", desc: "فلز خفيف فضي." },
+      h2o: { name: "ماء", desc: "مذيب عالمي." },
+      naclo: { name: "مبيض (هيبوكلوريت)", desc: "مبيض منزلي." },
+      h2o2: { name: "بيروكسيد الهيدروجين", desc: "مؤكسد قوي." },
+      kmno4: { name: "برمنجنات البوتاسيوم", desc: "بلورات بنفسجية مؤكسدة." },
+      c12h22o11: { name: "سكر", desc: "سكروز." },
+      nacl: { name: "كلوريد الصوديوم", desc: "ملح الطعام." }
+    }
+  },
+  en: {
+    appTitle: "Your Electronic Lab",
+    ideaBy: "Idea by Educational Supervisor Ibrahim Dukhan",
+    contact: "WhatsApp Contact: 967780804012",
+    inventory: "Chemical Inventory",
+    simulation: "Start Reaction",
+    reset: "Reset Lab",
+    newProject: "New Project",
+    showResult: "Reaction Result",
+    mixing: "Mixing...",
+    analyzing: "AI Analyzing...",
+    chamberEmpty: "Select two substances to start",
+    reactionOutcome: "Reaction Outcome",
+    scientificDesc: "Scientific Description",
+    visualObs: "Visual Observation",
+    safetyProtocol: "Safety Protocol",
+    safetyWarningTitle: "Safety Warning",
+    safetyWarningSubtitle: "Potentially Hazardous Reaction",
+    safetyProceedQuestion: "Are you sure you want to proceed with the simulation?",
+    cancel: "Cancel",
+    proceed: "Proceed",
+    toxic: "Toxic",
+    flammable: "Flammable",
+    exportTxt: "Export TXT",
+    exportPdf: "Print / PDF",
+    exportExcel: "Export Excel",
+    sendWhatsapp: "Send WhatsApp",
+    footerRights: "All rights reserved to Administrative and Educational Consultant Ibrahim Dukhan",
+    footerContact: "WhatsApp: 967780804012",
+    quantity: "Amount",
+    unit: "Unit",
+    grams: "g",
+    ml: "mL",
+    dangerLevels: {
+      Safe: "Safe",
+      Moderate: "Moderate",
+      Dangerous: "Dangerous",
+      Extreme: "Extreme"
+    },
+    chemicals: {
+      // Default fallback if not found, usually handled by logic but good to have placeholders
+    }
+  }
+};
