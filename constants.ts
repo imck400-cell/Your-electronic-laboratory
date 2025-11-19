@@ -9,8 +9,9 @@ export const INITIAL_INVENTORY: Chemical[] = [
   { id: 'hclo4', name: 'Perchloric Acid', formula: 'HClO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-slate-200/30', description: 'Powerfully oxidizing acid.' },
   { id: 'hbr', name: 'Hydrobromic Acid', formula: 'HBr', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-red-100/30', description: 'Strong acid, forms bromides.' },
   { id: 'hi', name: 'Hydroiodic Acid', formula: 'HI', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-purple-100/30', description: 'Strongest hydrohalic acid.' },
+  { id: 'h2cro4', name: 'Chromic Acid', formula: 'H₂CrO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-red-500/40', description: 'Strong acid and oxidizer, corrosive.' },
   
-  // --- Weak/Organic Acids ---
+  // --- Weak/Organic/Other Acids ---
   { id: 'ch3cooh', name: 'Acetic Acid', formula: 'CH₃COOH', state: PhysicalState.LIQUID, isToxic: false, isFlammable: true, color: 'bg-white/20', description: 'Main component of vinegar.' },
   { id: 'c6h8o7', name: 'Citric Acid', formula: 'C₆H₈O₇', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Found in citrus fruits.' },
   { id: 'h3po4', name: 'Phosphoric Acid', formula: 'H₃PO₄', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-white/10', description: 'Used in soft drinks and rust removal.' },
@@ -23,6 +24,12 @@ export const INITIAL_INVENTORY: Chemical[] = [
   { id: 'c7h6o2', name: 'Benzoic Acid', formula: 'C₇H₆O₂', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Food preservative.' },
   { id: 'c4h6o6', name: 'Tartaric Acid', formula: 'C₄H₆O₆', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-white', description: 'Found in grapes and bananas.' },
   { id: 'hcn', name: 'Hydrocyanic Acid', formula: 'HCN', state: PhysicalState.LIQUID, isToxic: true, isFlammable: true, color: 'bg-blue-100/10', description: 'Extremely toxic prussic acid.' },
+  { id: 'h2so3', name: 'Sulfurous Acid', formula: 'H₂SO₃', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-yellow-50/10', description: 'Weak acid, component of acid rain.' },
+  { id: 'hno2', name: 'Nitrous Acid', formula: 'HNO₂', state: PhysicalState.LIQUID, isToxic: true, isFlammable: false, color: 'bg-blue-100/20', description: 'Unstable weak acid.' },
+  { id: 'c6h5oh', name: 'Phenol', formula: 'C₆H₅OH', state: PhysicalState.SOLID, isToxic: true, isFlammable: true, color: 'bg-pink-100/40', description: 'Carbolic acid, antiseptic.' },
+  { id: 'c7h6o5', name: 'Gallic Acid', formula: 'C₇H₆O₅', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-amber-100/40', description: 'Found in gallnuts and tea.' },
+  { id: 'c7h6o3', name: 'Salicylic Acid', formula: 'C₇H₆O₃', state: PhysicalState.POWDER, isToxic: true, isFlammable: false, color: 'bg-white', description: 'Used in skin care products.' },
+  { id: 'c6h8o6', name: 'Ascorbic Acid', formula: 'C₆H₈O₆', state: PhysicalState.POWDER, isToxic: false, isFlammable: false, color: 'bg-orange-50/20', description: 'Vitamin C.' },
   
   // --- Bases (to react with acids) ---
   { id: 'naoh', name: 'Sodium Hydroxide', formula: 'NaOH', state: PhysicalState.SOLID, isToxic: true, isFlammable: false, color: 'bg-white/80', description: 'Caustic soda pellets.' },
@@ -105,6 +112,7 @@ export const TRANSLATIONS = {
       hclo4: { name: "حمض البيركلوريك", desc: "حمض مؤكسد قوي جداً." },
       hbr: { name: "حمض الهيدروبروميك", desc: "حمض قوي." },
       hi: { name: "حمض الهيدرويوديك", desc: "أقوى الأحماض الهالوجينية." },
+      h2cro4: { name: "حمض الكروميك", desc: "حمض ومؤكسد قوي، آكل." },
       ch3cooh: { name: "حمض الخليك", desc: "المكون الرئيسي للخل." },
       c6h8o7: { name: "حمض الستريك", desc: "موجود في الحمضيات." },
       h3po4: { name: "حمض الفوسفوريك", desc: "يستخدم في المشروبات الغازية." },
@@ -117,6 +125,12 @@ export const TRANSLATIONS = {
       c7h6o2: { name: "حمض البنزويك", desc: "مادة حافظة." },
       c4h6o6: { name: "حمض الطرطريك", desc: "موجود في العنب." },
       hcn: { name: "حمض الهيدروسيانيك", desc: "حمض سام جداً (السيانيد)." },
+      h2so3: { name: "حمض الكبريتوز", desc: "حمض ضعيف، مكون للمطر الحمضي." },
+      hno2: { name: "حمض النيتروز", desc: "حمض ضعيف غير مستقر." },
+      c6h5oh: { name: "الفينول", desc: "حمض الكربوليك، مطهر سام." },
+      c7h6o5: { name: "حمض الغاليك", desc: "موجود في العفص والشاي." },
+      c7h6o3: { name: "حمض الساليسيليك", desc: "يستخدم في مستحضرات العناية بالبشرة." },
+      c6h8o6: { name: "حمض الأسكوربيك", desc: "فيتامين سي." },
       naoh: { name: "هيدروكسيد الصوديوم", desc: "صودا كاوية." },
       koh: { name: "هيدروكسيد البوتاسيوم", desc: "بوتاس كاوية." },
       nh3: { name: "أمونيا", desc: "قاعدة ضعيفة نفاذة الرائحة." },
@@ -177,7 +191,7 @@ export const TRANSLATIONS = {
       Extreme: "Extreme"
     },
     chemicals: {
-      // Default fallback if not found, usually handled by logic but good to have placeholders
+      // Default fallback if not found
     }
   }
 };
