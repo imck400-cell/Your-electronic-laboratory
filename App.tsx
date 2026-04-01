@@ -227,16 +227,24 @@ ${t.contact}
              </div>
           </div>
 
-          {/* Enter Button */}
-          <button 
-            onClick={() => setHasEntered(true)}
-            className="group relative px-8 md:px-10 py-3 md:py-4 bg-gradient-to-r from-lab-accent to-blue-600 rounded-full font-bold text-lg md:text-xl text-white shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:shadow-[0_0_40px_rgba(56,189,248,0.6)] hover:scale-105 transition-all duration-300 overflow-hidden"
-          >
-             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-             <span className="relative flex items-center gap-3">
-               الدخول إلى البرنامج <ArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-             </span>
-          </button>
+          {/* Login Section */}
+          <div className="w-full max-w-xs md:max-w-md bg-slate-900/80 backdrop-blur-md border border-slate-700 rounded-2xl p-6 md:p-8 shadow-2xl mb-10 transform transition-all">
+             <h3 className="text-xl text-white font-bold mb-4 text-center">تسجيل الدخول</h3>
+             <input 
+               type="text" 
+               placeholder="اسم الطالب / المستخدم" 
+               className="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white mb-6 focus:outline-none focus:border-lab-accent text-center"
+             />
+             <button 
+               onClick={() => setHasEntered(true)}
+               className="w-full group relative py-3 md:py-4 bg-gradient-to-r from-lab-accent to-blue-600 rounded-lg font-bold text-lg md:text-xl text-white shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:shadow-[0_0_40px_rgba(56,189,248,0.6)] hover:scale-[1.02] transition-all duration-300 overflow-hidden"
+             >
+                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                <span className="relative flex items-center justify-center gap-3">
+                  دخول للبرنامج <ArrowLeft className="group-hover:-translate-x-1 transition-transform" />
+                </span>
+             </button>
+          </div>
 
         </div>
         
