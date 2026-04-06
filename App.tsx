@@ -10,7 +10,7 @@ import { FlaskConical, FileText, Download, Printer, Share2, Globe, PlusCircle, M
 
 const App: React.FC = () => {
   // State for Landing Page
-  const [hasEntered, setHasEntered] = useState(false);
+  const [hasEntered, setHasEntered] = useState(true);
 
   // App State
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
